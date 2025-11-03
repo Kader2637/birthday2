@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Happy Birthday • Ezze • 04 Nov 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Typing cursor */
+        
+        .caret::after {
+            content: "|";
+            margin-left: 2px;
+            animation: blink .9s steps(1) infinite;
+        }
+        
+        @keyframes blink {
+            50% {
+                opacity: 0
+            }
+        }
+        /* Envelope flap */
+        
+        .flap {
+            transform-origin: top;
+            transition: transform .5s ease;
+        }
+        
+        .flap.open {
+            transform: rotateX(178deg);
+        }
+        /* Gifts */
+        
+        .gift {
+            position: relative;
+            isolation: isolate;
+        }
+        
+        .gift .box {
+            border-radius: 1rem;
+            box-shadow: 0 10px 24px rgba(2, 6, 23, .08);
+            border: 1px solid rgba(2, 6, 23, .12);
+            transition: transform .2s ease;
+        }
+        
+        .gift .lid {
+            transition: transform .35s ease;
+            transform-origin: bottom left;
+        }
+        
+        .gift.open .lid {
+            transform: rotate(-14deg) translateY(-6px);
+        }
+        
+        .gift .tag {
+            position: absolute;
+            right: .6rem;
+            top: .6rem;
+            font-size: .7rem;
+            padding: .25rem .5rem;
+            border-radius: .75rem;
+            background: #fff;
+            border: 1px solid rgba(2, 6, 23, .12)
+        }
+        
+        .gift:hover .box {
+            transform: translateY(-2px)
+        }
+        /* Balloons (spawn on click Selamat) */
+        
+        .balloon {
+            position: fixed;
+            bottom: -120px;
+            width: 44px;
+            height: 60px;
+            border-radius: 50% 50% 48% 52% / 55% 55% 45% 45%;
+            box-shadow: inset -6px -12px 0 rgba(0, 0, 0, .06);
+            animation: rise var(--dur, 8s) linear forwards;
+            transform: translateX(0) scale(var(--scale, 1));
+            opacity: 0;
+            z-index: 60;
+        }
+        
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            width: 2px;
+            height: 20px;
+            background: rgba(0, 0, 0, .15);
+            transform: translateX(-50%);
+        }
+        
+        @keyframes rise {
+            0% {
+                transform: translateY(0) translateX(0) scale(var(--scale, 1));
+                opacity: 0
+            }
+            10% {
+                opacity: 1
+            }
+            100% {
+                transform: translateY(-120vh) translateX(var(--drift, 0)) scale(var(--scale, 1));
+                opacity: .95
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-b from-slate-50 via-sky-50 to-emerald-50 text-slate-800">
+
+    <!-- Musik -->
+    <audio id="bgm" src="happy-birthday.mp3" preload="auto" loop></audio>
+
+    <!-- Intro: typing -->
+    <section id="intro" class="fixed inset-0 z-50 flex items-center justify-center bg-white/85 backdrop-blur-sm">
+        <div class="text-center px-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gradient-to-r from-sky-100 to-emerald-100 border border-slate-200 text-slate-700 text-xs">🎈 Loading…</div>
+            <h1 id="typing" class="mt-4 text-3xl sm:text-5xl font-black tracking-tight text-slate-800 caret"></h1>
+            <p class="mt-2 text-sm text-slate-500">(klik/ketuk untuk skip)</p>
+        </div>
+    </section>
+
+    <!-- Main -->
+    <main id="app" class="opacity-0 pointer-events-none transition-opacity duration-700">
+        <div class="max-w-3xl mx-auto px-6 pt-16 pb-24 text-center">
+            <!-- Foto -->
+            <img src="ezze1.jpg" alt="Foto Ezze" class="w-full h-96 object-cover rounded-3xl shadow border border-slate-200">
+
+            <!-- Judul & tanggal -->
+            <h2 class="mt-6 text-4xl font-black">Happy Birthday, Ezze 🎂</h2>
+            <p class="text-sm text-slate-500">04 November 2025</p>
+
+            <!-- Tombol Selamat -->
+            <button id="btnSelamat" class="mt-6 px-6 py-3 rounded-2xl bg-sky-600 text-white hover:bg-sky-500 font-semibold shadow">
+        Selamat 🎉
+      </button>
+
+            <!-- Kata-kata -->
+            <p class="mt-6">Happy Birthday.</p>
+
+            <!-- Amplop -->
+            <button id="btnAmplop" class="mt-10 block mx-auto w-[min(92vw,520px)]">
+        <div class="relative rounded-3xl border-2 border-sky-300 bg-sky-100 shadow-lg overflow-hidden">
+          <div id="flap" class="flap absolute left-0 right-0 top-0 h-1/2 bg-gradient-to-b from-sky-200 to-sky-300"></div>
+          <div class="p-10 text-center">
+            <div class="text-6xl">✉️</div>
+            <div class="mt-2 font-extrabold text-sky-800">Buka Amplop</div>
+            <div class="text-xs text-sky-700/80">Cek isinya</div>
+          </div>
+        </div>
+      </button>
+
+            <!-- Kado -->
+            <section class="mt-12">
+                <h3 class="text-xl font-extrabold text-slate-800">Buka Kado 🎁 — pilih satu</h3>
+                <div class="mt-6 grid grid-cols-2 gap-4">
+                    <!-- #1 -->
+                    <button class="gift group" data-gift="1" aria-label="Kado 1">
+            <div class="box bg-gradient-to-br from-sky-100 to-sky-200 p-4 rounded-2xl relative overflow-hidden">
+              <span class="tag">#1</span>
+              <div class="lid absolute -top-3 left-3 right-3 h-6 bg-sky-600/90 rounded-t-xl"></div>
+              <div class="relative pt-7 pb-2 text-center">
+                <div class="text-4xl">🎧</div>
+                <div class="mt-1 font-semibold text-slate-700">Kado #1</div>
+              </div>
+            </div>
+          </button>
+                    <!-- #2 -->
+                    <button class="gift group" data-gift="2" aria-label="Kado 2">
+            <div class="box bg-gradient-to-br from-slate-100 to-slate-200 p-4 rounded-2xl relative overflow-hidden">
+              <span class="tag">#2</span>
+              <div class="lid absolute -top-3 left-3 right-3 h-6 bg-slate-600/90 rounded-t-xl"></div>
+              <div class="relative pt-7 pb-2 text-center">
+                <div class="text-4xl">🍫</div>
+                <div class="mt-1 font-semibold text-slate-700">Kado #2</div>
+              </div>
+            </div>
+          </button>
+                    <!-- #3 -->
+                    <button class="gift group" data-gift="3" aria-label="Kado 3">
+            <div class="box bg-gradient-to-br from-emerald-100 to-emerald-200 p-4 rounded-2xl relative overflow-hidden">
+              <span class="tag">#3</span>
+              <div class="lid absolute -top-3 left-3 right-3 h-6 bg-emerald-600/90 rounded-t-xl"></div>
+              <div class="relative pt-7 pb-2 text-center">
+                <div class="text-4xl">📸</div>
+                <div class="mt-1 font-semibold text-slate-700">Kado #3</div>
+              </div>
+            </div>
+          </button>
+                    <!-- #4 -->
+                    <button class="gift group" data-gift="4" aria-label="Kado 4">
+            <div class="box bg-gradient-to-br from-indigo-100 to-indigo-200 p-4 rounded-2xl relative overflow-hidden">
+              <span class="tag">#4</span>
+              <div class="lid absolute -top-3 left-3 right-3 h-6 bg-indigo-600/90 rounded-t-xl"></div>
+              <div class="relative pt-7 pb-2 text-center">
+                <div class="text-4xl">🎮</div>
+                <div class="mt-1 font-semibold text-slate-700">Kado #4</div>
+              </div>
+            </div>
+          </button>
+                </div>
+                <p class="mt-3 text-center text-xs text-slate-500">*Pilih satu saja. Yang lain terkunci.</p>
+            </section>
+        </div>
+    </main>
+
+    <!-- Popup Amplop -->
+    <div id="popup" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/30 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-[min(92vw,560px)] overflow-hidden">
+            <div class="relative h-64">
+                <img src="ezze2.jpg" alt="Foto Ezze" class="absolute inset-0 w-full h-full object-cover" />
+            </div>
+            <div class="p-6 text-center text-slate-700">
+                <h3 class="text-xl font-extrabold text-slate-800">Selamat Ulang Tahun!</h3>
+                <p class="mt-2 text-sm">Selamat ulang tahun, panjang umur, sehat selalu.</p>
+                <div class="mt-5 flex items-center justify-center gap-2">
+                    <button id="closePopup" class="px-4 py-2 rounded-xl bg-slate-800 text-white hover:bg-slate-700">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup Kado -->
+    <div id="giftPopup" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/30 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-[min(92vw,560px)] overflow-hidden">
+            <div class="relative h-64">
+                <img src="ezze2.jpg" alt="Foto Ezze" class="absolute inset-0 w-full h-full object-cover" />
+            </div>
+            <div class="p-6 text-center text-slate-700">
+                <h3 id="giftTitle" class="text-xl font-extrabold text-slate-800">Kado</h3>
+                <p id="giftText" class="mt-2 text-sm">Tapi boong.</p>
+                <div class="mt-5 flex items-center justify-center gap-2">
+                    <button id="giftClose" class="px-4 py-2 rounded-xl bg-slate-800 text-white hover:bg-slate-700">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Elemen
+        const audio = document.getElementById('bgm');
+        const intro = document.getElementById('intro');
+        const typing = document.getElementById('typing');
+        const app = document.getElementById('app');
+        const btnSelamat = document.getElementById('btnSelamat');
+        const btnAmplop = document.getElementById('btnAmplop');
+        const flap = document.getElementById('flap');
+        const popup = document.getElementById('popup');
+        const closePopup = document.getElementById('closePopup');
+
+        const giftButtons = document.querySelectorAll('.gift');
+        const giftPopup = document.getElementById('giftPopup');
+        const giftTitle = document.getElementById('giftTitle');
+        const giftText = document.getElementById('giftText');
+        const giftClose = document.getElementById('giftClose');
+        let chosenGift = false;
+
+        // Typing
+        const fullText = 'Happy Birthday, Ezze';
+        let i = 0;
+        let typingDone = false;
+
+        function typeNext() {
+            typing.textContent = fullText.slice(0, i++);
+            if (i <= fullText.length) setTimeout(typeNext, 80);
+            else {
+                typingDone = true;
+                setTimeout(endIntro, 500);
+            }
+        }
+        typeNext();
+
+        async function endIntro() {
+            if (!typingDone) {
+                i = fullText.length;
+                typing.textContent = fullText;
+                typingDone = true;
+            }
+            intro.style.opacity = '0';
+            setTimeout(() => {
+                intro.style.display = 'none';
+                app.classList.remove('pointer-events-none');
+                app.style.opacity = '1';
+            }, 500);
+            try {
+                await audio.play();
+            } catch (_) {}
+        }
+        intro.addEventListener('click', endIntro);
+
+        // Balloons
+        function spawnBalloons(count = 48) {
+            const colors = ['#bae6fd', '#93c5fd', '#a7f3d0', '#d1fae5', '#e5e7eb'];
+            for (let j = 0; j < count; j++) {
+                const b = document.createElement('div');
+                b.className = 'balloon';
+                b.style.left = (Math.random() * 100) + 'vw';
+                b.style.background = colors[j % colors.length];
+                b.style.setProperty('--dur', (6 + Math.random() * 4) + 's');
+                b.style.setProperty('--drift', ((Math.random() * 2 - 1) * 80) + 'px');
+                b.style.setProperty('--scale', (0.8 + Math.random() * 0.5));
+                document.body.appendChild(b);
+                setTimeout(() => b.remove(), 11000);
+            }
+        }
+
+        // Selamat -> balon + musik
+        btnSelamat.addEventListener('click', () => {
+            spawnBalloons(48);
+            if (audio.paused) audio.play().catch(() => {});
+        });
+        window.addEventListener('pointerdown', () => {
+            if (audio.paused) audio.play().catch(() => {});
+        }, {
+            once: true
+        });
+
+        // Amplop -> popup
+        btnAmplop.addEventListener('click', () => {
+            flap.classList.add('open');
+            setTimeout(() => {
+                popup.classList.remove('hidden');
+                popup.classList.add('flex');
+            }, 280);
+        });
+        closePopup.addEventListener('click', () => {
+            popup.classList.add('hidden');
+            popup.classList.remove('flex');
+            flap.classList.remove('open');
+        });
+        popup.addEventListener('click', (e) => {
+            if (e.target === popup) {
+                popup.classList.add('hidden');
+                popup.classList.remove('flex');
+                flap.classList.remove('open');
+            }
+        });
+
+        // Gifts
+        const giftMessages = {
+            1: {
+                title: 'Kado #1',
+                text: 'Tapi boong.'
+            },
+            2: {
+                title: 'Kado #2',
+                text: 'Tapi boong.'
+            },
+            3: {
+                title: 'Kado #3',
+                text: 'Tapi boong.'
+            },
+            4: {
+                title: 'Kado #4',
+                text: 'Tapi boong.'
+            }
+        };
+
+        giftButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (chosenGift && !btn.classList.contains('chosen')) return; // kunci yang lain
+                btn.classList.add('open', 'chosen');
+                const id = btn.getAttribute('data-gift');
+                const msg = giftMessages[id];
+                giftTitle.textContent = msg.title;
+                giftText.textContent = msg.text;
+                giftPopup.classList.remove('hidden');
+                giftPopup.classList.add('flex');
+                chosenGift = true;
+                giftButtons.forEach(other => {
+                    if (other !== btn) {
+                        other.disabled = true;
+                        other.classList.add('opacity-60', 'grayscale');
+                    }
+                });
+            });
+        });
+
+        giftClose.addEventListener('click', () => {
+            giftPopup.classList.add('hidden');
+            giftPopup.classList.remove('flex');
+        });
+        giftPopup.addEventListener('click', (e) => {
+            if (e.target === giftPopup) {
+                giftPopup.classList.add('hidden');
+                giftPopup.classList.remove('flex');
+            }
+        });
+    </script>
+</body>
+
+</html>
